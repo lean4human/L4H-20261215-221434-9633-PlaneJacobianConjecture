@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be any field of characteristic zero",
+      "id": "characteristic-zero-field",
+      "lean_fragment": "∀ (K : Type) [Field K] [CharZero K]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two coordinates satisfy $F_1,F_2\\in K[x_1,x_2]$.",
+      "id": "polynomial-coordinates",
+      "lean_fragment": "(F : Fin 2 → MvPolynomial (Fin 2) K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $DF=(\\partial F_i/\\partial x_j)_{1\\le i,j\\le 2}$ uses formal partial derivatives.",
+      "id": "formal-jacobian",
+      "lean_fragment": "Matrix.det (Matrix.of fun i j : Fin 2 => MvPolynomial.pderiv j (F i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\det DF=c$ for some nonzero $c\\in K$",
+      "id": "nonzero-constant-determinant",
+      "lean_fragment": "(∃ c : K, c ≠ 0 ∧\n      Matrix.det (Matrix.of fun i j : Fin 2 => MvPolynomial.pderiv j (F i)) =\n        MvPolynomial.C c) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there exist a polynomial map $G=(G_1,G_2)\\colon K^2\\to K^2$",
+      "id": "polynomial-inverse-existence",
+      "lean_fragment": "∃ G : Fin 2 → MvPolynomial (Fin 2) K,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G\\circ F=\\operatorname{id}_{K^2}\\quad\\text{and}",
+      "id": "inverse-after-forward",
+      "lean_fragment": "(∀ i : Fin 2, MvPolynomial.bind₁ F (G i) = MvPolynomial.X i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\text{and}\\quad F\\circ G=\\operatorname{id}_{K^2}.",
+      "id": "forward-after-inverse",
+      "lean_fragment": "(∀ i : Fin 2, MvPolynomial.bind₁ G (F i) = MvPolynomial.X i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-916ea242cb0ebdcdd93d3bdb7b74e10c61adcf80",
+  "reading": {
+    "en": {
+      "contribution": "The formal target represents two polynomial coordinates over a characteristic-zero field, states the nonzero constant Jacobian condition as a polynomial identity, and asks for a single inverse pair satisfying both coordinate substitution identities.",
+      "credit": "Ludwig Kraus stated the plane claim in 1884. In 2026 Lázaro Orlando Rodríguez Díaz traced the attribution and located the gap in Kraus’s attempted proof at ramification at infinity. Ott-Heinrich Keller’s December 1939 paper highlighted the planar case in his determinant-one question.",
+      "motivation": "The conjecture asks whether a local algebraic condition on a polynomial map of the affine plane forces a global polynomial inverse. It tests the relation between étaleness and polynomial automorphisms of the plane.",
+      "statement": "Let $K$ be any field of characteristic zero and let $F=(F_1,F_2)\\colon K^2\\to K^2$ be a polynomial map. If $\\det DF=c$ for some nonzero $c\\in K$, must there exist a polynomial map $G=(G_1,G_2)\\colon K^2\\to K^2$ such that both polynomial composition identities hold?\n\n$$\nG\\circ F=\\operatorname{id}_{K^2}\\quad\\text{and}\\quad F\\circ G=\\operatorname{id}_{K^2}.\n$$",
+      "title": "The Plane Jacobian Conjecture"
+    },
+    "zh": {
+      "contribution": "形式化目标用特征零域上的两个多项式表示平面自映射，将雅可比行列式等于非零常数写为多项式恒等式，并要求同一对逆坐标满足两个方向的复合恒等式。",
+      "credit": "Ludwig Kraus 于 1884 年提出平面情形的主张。Lázaro Orlando Rodríguez Díaz 于 2026 年考证了这一出处，并指出 Kraus 的尝试在无穷远处的分歧问题上有缺口。Ott-Heinrich Keller 于 1939 年 12 月发表行列式为一的求逆问题，特别提到平面情形。",
+      "motivation": "二维雅可比猜想追问，仿射平面多项式映射的局部代数条件能否保证它具有全局多项式逆映射。这也是仿射平面上 étale 态射与多项式自同构之间的问题。",
+      "statement": "设 $K$ 是任意特征零的域，$F=(F_1,F_2)\\colon K^2\\to K^2$ 是多项式映射。若 $\\det DF=c$，其中 $c\\in K$ 是非零常数，是否必存在多项式映射 $G=(G_1,G_2)\\colon K^2\\to K^2$，使下列两个多项式复合恒等式同时成立？\n\n$$\nG\\circ F=\\operatorname{id}_{K^2}\\qquad F\\circ G=\\operatorname{id}_{K^2}.\n$$",
+      "title": "二维雅可比猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-221434-9633-PlaneJacobianConjecture",
+  "review_scope": {
+    "boundary_cases": "Exactly two variables and two outputs are used. A nonzero constant other than one is allowed, and nonconstant or zero determinants fail the premise. Positive characteristic and three or more variables are outside this target.",
+    "correspondence": {
+      "conclusion": "One polynomial pair G over the same field must satisfy G∘F=id and F∘G=id, as polynomial identities in both coordinates.",
+      "correspondence": "bind₁ F (G i) is G_i(F₁,F₂) and bind₁ G (F i) is F_i(G₁,G₂). X i is the i-th variable, so the two quantified equalities express the two map identities.",
+      "definitions": "The two forward polynomials are F₁ and F₂ over K, indexed by Fin 2 in Lean. The two variables share that index type and DF is the matrix of their formal partial derivatives.",
+      "hypotheses": "For every characteristic-zero field K and every polynomial coordinate pair, the determinant must equal the embedded constant C c for some c in K with c ≠ 0.",
+      "reviewer": "site-review-8aarlU94lbT5AXONQ32Advzwzxc-1l03VyD6RyI1gX8",
+      "scope": "Only the planar forward implication is registered. Kraus’s following converse is separate from this open implication. The home field is generalized by an equivalence with the complex-plane formulation.",
+      "source_statement": "Kraus, Über Functionaldeterminanten (1884), pp. 824–825, beginning “Das Schlussresultat ist also folgendes”, asserts that two polynomials with nonzero constant functional determinant can be inverted polynomially. Rodríguez Díaz quotes and translates the passage at pp. 363–364."
+    },
+    "dependencies": "The Lean statement uses Mathlib’s multivariate polynomial substitution, formal differentiation, constants and matrix determinant. The historical correspondence uses the translation at pp. 363–364, and the change of field uses the finite coefficient subfield and descent of isomorphisms.",
+    "domains": "For a field K of characteristic zero and an admissible F, take the subfield k generated over Q by the finitely many coefficients of F and the scalar c. The inclusion k→K is injective on coefficients, so the determinant identity already holds over k. Embed k in C by sending a finite transcendence basis to algebraically independent complex numbers and extending over the finite algebraic extension. The complex conjecture applied in dimension two makes F_C an isomorphism. The affine field extension Spec C→Spec k is faithfully flat and quasi-compact, so descent of isomorphisms (Stacks Project, Lemma 35.23.19, Tag 02L4) makes F_k an isomorphism. Its inverse induces both polynomial identities over K by extending coefficients along k→K. The reverse implication specializes to C. Thus no embedding of the entire field K, nor an assumed inverse-degree bound, is required.",
+    "nonvacuity": "The rational field admits the identity and the nonlinear shear (x₁+x₂²,x₂), both with determinant one. For the shear the inverse (x₁−x₂²,x₂) satisfies both identities.",
+    "preparer": "site-publication-916ea242cb0ebdcdd93d3bdb7b74e10c61adcf80",
+    "reviewer": "site-review-8aarlU94lbT5AXONQ32Advzwzxc-1l03VyD6RyI1gX8",
+    "source_sha256": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498",
+    "target_digest": "271b6371f0adc7f9219f767c2b2086b0b645eba596efc8f4551be95afc6822fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ludwig Kraus"
+    ],
+    "locator": "Kraus, Über Functionaldeterminanten (1884), pp. 824–825, the conclusion beginning “Das Schlussresultat ist also folgendes”. See Rodríguez Díaz (2026), Section 1, pp. 363–364, and Section 2.1, p. 368.",
+    "path": "README.md",
+    "prior_credit": "Ludwig Kraus stated the plane claim in 1884. Lázaro Orlando Rodríguez Díaz identified the gap in Kraus’s argument and documented the earlier attribution in 2026. Ott-Heinrich Keller’s December 1939 paper framed a later determinant-one question for integer coefficients and highlighted the planar case.",
+    "revision": "916ea242cb0ebdcdd93d3bdb7b74e10c61adcf80",
+    "sha256": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498"
+  },
+  "source_digest": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498",
+  "sources": {
+    "README.md": {
+      "sha256": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [CharZero K] (F : Fin 2 → MvPolynomial (Fin 2) K),\n    (∃ c : K, c ≠ 0 ∧\n      Matrix.det (Matrix.of fun i j : Fin 2 => MvPolynomial.pderiv j (F i)) =\n        MvPolynomial.C c) →\n    ∃ G : Fin 2 → MvPolynomial (Fin 2) K,\n      (∀ i : Fin 2, MvPolynomial.bind₁ F (G i) = MvPolynomial.X i) ∧\n      (∀ i : Fin 2, MvPolynomial.bind₁ G (F i) = MvPolynomial.X i)\n",
+    "state": "preparing",
+    "target_digest": "271b6371f0adc7f9219f767c2b2086b0b645eba596efc8f4551be95afc6822fd"
+  },
+  "target_id": "proposition"
+}
