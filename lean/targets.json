@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "271b6371f0adc7f9219f767c2b2086b0b645eba596efc8f4551be95afc6822fd",
       "source": {
-        "revision": "645f6618028d26d8868010a0a132f090299b28d3",
+        "revision": "916ea242cb0ebdcdd93d3bdb7b74e10c61adcf80",
         "path": "README.md",
-        "sha256": "61c2d52b7dd130b43e856279934ad61697921c8c44246030480401acff1860f8",
+        "sha256": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498",
         "authors": [
           "Ludwig Kraus"
         ],
