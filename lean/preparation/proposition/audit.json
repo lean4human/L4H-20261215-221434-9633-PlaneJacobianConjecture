@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K can be Q, R, C or a non-algebraically-closed transcendental extension. In characteristic p, (x−x^p,y) has Jacobian one and is not invertible, since it identifies (0,0) and (1,0).",
+      "clause": "characteristic-zero-field",
+      "conclusion": "For every eligible K the requested inverse also has coefficients in K. An inverse constructed over an extension must therefore descend.",
+      "definitions": "Field K supplies coefficients and their inverses for nonzero scalars. CharZero K makes the map from the natural numbers injective and gives the canonical prime field Q.",
+      "dependencies": "Tao (21 July 2026) names the Lefschetz principle. A finitely generated coefficient subfield embeds in C and the affine-plane isomorphism descends by fpqc descent, Stacks Tag 02L4.",
+      "hypotheses": "Characteristic zero is a standing assumption. The scalar determinant condition is imposed later on each chosen pair, over that same field.",
+      "nonvacuity": "Q is an admissible field and the identity plane map has Jacobian determinant one. The field quantifier and its following premise have actual instances.",
+      "quantifiers": "The outer universal binder ranges over the field K and its field and characteristic-zero instances before any polynomial pair is chosen.",
+      "scope_and_credit": "Kraus supplied the complex-plane ancestor. Meng and Yang's Conjecture 1.1 gives the modern characteristic-zero field formulation, including its specialization to dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Translations, affine linear maps and nonlinear maps are allowed. A constant coordinate forces a zero Jacobian row, so a pair with one constant coordinate fails the determinant premise.",
+      "clause": "polynomial-coordinates",
+      "conclusion": "The conclusion concerns the same self-map of the affine plane with the two fixed variables and both coordinate functions.",
+      "definitions": "Fin 2 indexes both output coordinates and variables. The indices 0 and 1 in Lean correspond to subscripts 1 and 2 in the manuscript.",
+      "dependencies": "F i is a coordinate polynomial in MvPolynomial (Fin 2) K. Coordinate substitution extends uniquely to its whole polynomial algebra while fixing coefficients.",
+      "hypotheses": "Both coordinates are polynomials over K of arbitrary finite degree. They become instances of the implication only when the determinant premise holds.",
+      "nonvacuity": "The pair (x₁+x₂²,x₂) is a nonlinear admissible example with determinant one and inverse (x₁−x₂²,x₂).",
+      "quantifiers": "For each field the universal quantifier allows every function from the two-element Fin 2 to its two-variable polynomial algebra.",
+      "scope_and_credit": "Kraus's F and G are the two forward coordinate polynomials. The manuscript calls them F₁ and F₂ and reserves G for the inverse pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the coordinate swap the matrix is off-diagonal with two ones and has determinant −1. For a constant coordinate it has a zero row.",
+      "clause": "formal-jacobian",
+      "conclusion": "The tested polynomial is (∂₁F₁)(∂₂F₂)−(∂₂F₁)(∂₁F₂), precisely the functional determinant appearing in the historical statement.",
+      "definitions": "Matrix.of turns the function (i,j) ↦ pderiv j (F i) into a matrix over K[x₁,x₂]. Its entries are the derivatives of output coordinates with respect to input variables.",
+      "dependencies": "Mathlib's pderiv differentiates the monomials in the chosen variable and Matrix.det computes the determinant in the commutative coefficient ring K[x₁,x₂].",
+      "hypotheses": "The entries are formal polynomials. The determinant is computed over the polynomial ring before comparing it with a scalar constant in that ring.",
+      "nonvacuity": "For F=(x₁+x₂²,x₂), the matrix has diagonal entries one and only one possibly nonzero off-diagonal entry, so the determinant is one.",
+      "quantifiers": "The row i and column j range independently over Fin 2 for every forward map introduced by the outer universal quantifier.",
+      "scope_and_credit": "Kraus's printed 2×2 matrix and Rodríguez Díaz's translation use rows for the original two output polynomials and columns for x and y.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant need not be one. The real map (x₁+x₁³,x₂) has everywhere-positive determinant 1+3x₁² and fails the constant-polynomial hypothesis.",
+      "clause": "nonzero-constant-determinant",
+      "conclusion": "Exactly the polynomial maps with nonzero constant determinant are required to admit the common two-sided inverse in the consequent.",
+      "definitions": "MvPolynomial.C c embeds c as the constant polynomial. The polynomial equality forces every nonconstant coefficient of the determinant to vanish.",
+      "dependencies": "The scalar equality is preserved under extension of fields, since the coefficient embedding commutes with formal partial differentiation, determinant expressions and the inclusion C.",
+      "hypotheses": "The conjunction requires c ≠ 0 and determinant equal to C c. This makes the determinant a unit of the polynomial ring over a field.",
+      "nonvacuity": "The map (2x₁,x₂) has determinant 2 in every characteristic-zero field and has inverse (x₁/2,x₂), so the full range extends beyond determinant one.",
+      "quantifiers": "For each F the premise existentially binds a scalar c in K. The existential lies entirely to the left of the implication.",
+      "scope_and_credit": "Kraus explicitly required a nonzero constant. Over a field, composing with (u,v) ↦ (u/c,v) normalizes the determinant to one and preserves invertibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse of a translation is a translation by the negative constants. Constant terms in G are allowed, and denominator variables are excluded by the polynomial codomain.",
+      "clause": "polynomial-inverse-existence",
+      "conclusion": "The pair defines a global polynomial inverse when the two coordinatewise substitution equations that follow both hold.",
+      "definitions": "An element G of Fin 2 → MvPolynomial (Fin 2) K gives two polynomials over K in the target coordinates of F.",
+      "dependencies": "The inverse of the affine-scheme isomorphism corresponds to the inverse K-algebra map on K[x₁,x₂], determined by its values on the two variables.",
+      "hypotheses": "Existence is sought under the nonzero scalar Jacobian premise, with no extraneous rationality, degree or coefficient restrictions on G.",
+      "nonvacuity": "For (x₁+a,x₂+b), the pair (x₁−a,x₂−b) satisfies both required polynomial equations over K.",
+      "quantifiers": "There exists one common pair G for each admissible F. Both universally quantified coordinate identities refer to that same pair.",
+      "scope_and_credit": "Kraus's whole rational functions are polynomials as the 2026 translation confirms. They express x and y using the two ordered target variables η and ξ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Evaluating this equality at any pair in any extension field gives a left inverse on points. The formal equality also retains its coefficient-level content.",
+      "clause": "inverse-after-forward",
+      "conclusion": "The first conjunct gives G(F(x₁,x₂))=(x₁,x₂), recovering the input coordinates from the two outputs.",
+      "definitions": "MvPolynomial.bind₁ F substitutes F₁,F₂ for the two variables in G i while fixing scalars. MvPolynomial.X i is the i-th coordinate projection.",
+      "dependencies": "The pullback sends each generator to the corresponding coordinate polynomial. Since pullback reverses the order of composition, the identity for G after F gives F*∘G*=id.",
+      "hypotheses": "The equality is taken in K[x₁,x₂] for each i with the common K, F and inverse candidate G fixed.",
+      "nonvacuity": "For F=(x₁+x₂²,x₂) and G=(x₁−x₂²,x₂), substituting F into G yields (x₁+x₂²−x₂²,x₂), which is the variable pair.",
+      "quantifiers": "For the G already chosen, the first universal equality checks each output coordinate i of the composition G after F.",
+      "scope_and_credit": "This is the direct recovery assertion from Kraus's equations F(x,y)=η and G(x,y)=ξ, after renaming his two polynomials as forward coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse of F=(2x₁,x₂) uses the scalar 1/2 in K. The substitution holds over every eligible field without requiring algebraic closure.",
+      "clause": "forward-after-inverse",
+      "conclusion": "The second conjunct gives F(G(x₁,x₂))=(x₁,x₂), verifying that the recovery formulas return every formal target pair.",
+      "definitions": "MvPolynomial.bind₁ G substitutes G₁,G₂ for the variables in F i, with MvPolynomial.X i giving the corresponding identity coordinate.",
+      "dependencies": "A left inverse gives F*∘G*=id and hence surjectivity of F*. A surjective endomorphism of the Noetherian ring K[x₁,x₂] is injective by stabilization of the kernels of its iterates, giving G*∘F*=id.",
+      "hypotheses": "The formal equality shares the antecedent and variable ring of the first conjunct. Its independent coordinate quantifier ranges over the same Fin 2.",
+      "nonvacuity": "For F=(x₁+x₂²,x₂) and G=(x₁−x₂²,x₂), substituting G into F yields (x₁−x₂²+x₂²,x₂).",
+      "quantifiers": "For the same inverse G, the second universal equality must hold at each of the two output coordinates i.",
+      "scope_and_credit": "This formalizes the second direction of polynomial inversion within Kraus's forward implication. His separate converse, invertibility implying constant nonzero determinant, follows from the chain rule and the units of the polynomial ring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c7e0a83f108a37bdc8cfc6496ca892bb445f5a7a785cd961b828fbb7dd08f23",
+  "repository": "lean4human/L4H-20261215-221434-9633-PlaneJacobianConjecture",
+  "reviewer_operation": "site-review-8aarlU94lbT5AXONQ32Advzwzxc-1l03VyD6RyI1gX8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OCR at original pp. 824–825 and the German quotation and English translation on Rodríguez Díaz pp. 363–364 cover the entire forward assertion. Kraus writes in two variables, requires a functional determinant that is a nonzero constant, and recovers both inputs by polynomials in the right-hand values η and ξ. Use output order (η,ξ) for the original equations, then rename the historical coordinate symbols F,G to F₁,F₂. Recovery gives G∘F=id in the manuscript notation. Even reading the phrasing strictly as recovery of the inputs, F*∘G*=id makes F* surjective on the Noetherian coordinate ring. To see injectivity, take a stabilized pair ker((F*)^m)=ker((F*)^(m+1)) and lift any element of ker(F*) along (F*)^m. The lift lies in the latter kernel and hence already in the former, so the original element is zero. This makes G* the two-sided inverse of F* and gives F∘G=id. Kraus’s following “Und umgekehrt” is the independent converse established by the determinant of the chain-rule identity, whose product of polynomials is one. Rodríguez Díaz §2.1, p. 368, locates the gap at a branch tending to infinity, where an asserted derivative at zero is undefined. For a field K of characteristic zero and an admissible F, take the subfield k generated over Q by the finitely many coefficients of F and the scalar c. The inclusion k→K is injective on coefficients, so the determinant identity already holds over k. Embed k in C by sending a finite transcendence basis to algebraically independent complex numbers and extending over the finite algebraic extension. The complex conjecture applied in dimension two makes F_C an isomorphism. The affine field extension Spec C→Spec k is faithfully flat and quasi-compact, so descent of isomorphisms (Stacks Project, Lemma 35.23.19, Tag 02L4) makes F_k an isomorphism. Its inverse induces both polynomial identities over K by extending coefficients along k→K. The reverse implication specializes to C. Thus no embedding of the entire field K, nor an assumed inverse-degree bound, is required. The versioned literature gives dated open status for precisely dimension two. Tao’s Theorem 2 is three-dimensional and the following paragraph expressly records the plane case as open. Meng–Yang Theorem 4.1(iv) singles out JC₂ as undecided among characteristic-zero Jacobian cases. Bernal-González–Calderón-Moreno–Prado-Bassas §1 expressly records that the complex plane case remains open while studying counterexamples from dimension three. Kanel-Belov–Fedorov §1.1 lists JC₂ among the remaining questions. Their unconditional direction starts from JC₂ and their reverse implication is conditional, so neither direction supplies a settlement of this target.",
+  "source_digest": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498",
+  "target_id": "proposition"
+}
