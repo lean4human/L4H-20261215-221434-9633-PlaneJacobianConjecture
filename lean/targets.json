@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-221434-9633-PlaneJacobianConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "271b6371f0adc7f9219f767c2b2086b0b645eba596efc8f4551be95afc6822fd",
+      "source": {
+        "revision": "645f6618028d26d8868010a0a132f090299b28d3",
+        "path": "README.md",
+        "sha256": "61c2d52b7dd130b43e856279934ad61697921c8c44246030480401acff1860f8",
+        "authors": [
+          "Ludwig Kraus"
+        ],
+        "locator": "Kraus, Über Functionaldeterminanten (1884), pp. 824–825, the conclusion beginning “Das Schlussresultat ist also folgendes”. See Rodríguez Díaz (2026), Section 1, pp. 363–364, and Section 2.1, p. 368.",
+        "prior_credit": "Ludwig Kraus stated the plane claim in 1884. Lázaro Orlando Rodríguez Díaz identified the gap in Kraus’s argument and documented the earlier attribution in 2026. Ott-Heinrich Keller’s December 1939 paper framed a later determinant-one question for integer coefficients and highlighted the planar case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be any field of characteristic zero and let $F=(F_1,F_2)\\colon K^2\\to K^2$ be a polynomial map. If $\\det DF=c$ for some nonzero $c\\in K$, must there exist a polynomial map $G=(G_1,G_2)\\colon K^2\\to K^2$ such that both polynomial composition identities hold?\n\n$$\nG\\circ F=\\operatorname{id}_{K^2}\\quad\\text{and}\\quad F\\circ G=\\operatorname{id}_{K^2}.\n$$",
+          "title": "The Plane Jacobian Conjecture",
+          "value": "The plane case asks whether the Jacobian determinant alone forces a polynomial self-map of the affine plane to have a polynomial inverse. A formal statement makes the two inverse identities explicit and gives a precise target for a proof or a counterexample."
+        },
+        "zh": {
+          "statement": "设 $K$ 是任意特征零的域，$F=(F_1,F_2)\\colon K^2\\to K^2$ 是多项式映射。若 $\\det DF=c$，其中 $c\\in K$ 是非零常数，是否必存在多项式映射 $G=(G_1,G_2)\\colon K^2\\to K^2$，使下列两个多项式复合恒等式同时成立？\n\n$$\nG\\circ F=\\operatorname{id}_{K^2}\\qquad F\\circ G=\\operatorname{id}_{K^2}.\n$$",
+          "title": "二维雅可比猜想",
+          "value": "二维情形追问雅可比行列式是否足以保证仿射平面的多项式自映射有多项式逆。形式化明确写出两个复合恒等式，为证明或反例提供精确目标。"
+        }
+      }
+    }
+  }
 }
