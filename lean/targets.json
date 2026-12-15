@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "271b6371f0adc7f9219f767c2b2086b0b645eba596efc8f4551be95afc6822fd",
-      "source": {
-        "revision": "916ea242cb0ebdcdd93d3bdb7b74e10c61adcf80",
-        "path": "README.md",
-        "sha256": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498",
-        "authors": [
-          "Ludwig Kraus"
-        ],
-        "locator": "Kraus, Über Functionaldeterminanten (1884), pp. 824–825, the conclusion beginning “Das Schlussresultat ist also folgendes”. See Rodríguez Díaz (2026), Section 1, pp. 363–364, and Section 2.1, p. 368.",
-        "prior_credit": "Ludwig Kraus stated the plane claim in 1884. Lázaro Orlando Rodríguez Díaz identified the gap in Kraus’s argument and documented the earlier attribution in 2026. Ott-Heinrich Keller’s December 1939 paper framed a later determinant-one question for integer coefficients and highlighted the planar case."
-      },
       "reading": {
         "en": {
           "statement": "Let $K$ be any field of characteristic zero and let $F=(F_1,F_2)\\colon K^2\\to K^2$ be a polynomial map. If $\\det DF=c$ for some nonzero $c\\in K$, must there exist a polynomial map $G=(G_1,G_2)\\colon K^2\\to K^2$ such that both polynomial composition identities hold?\n\n$$\nG\\circ F=\\operatorname{id}_{K^2}\\quad\\text{and}\\quad F\\circ G=\\operatorname{id}_{K^2}.\n$$",
@@ -35,7 +23,43 @@
           "title": "二维雅可比猜想",
           "value": "二维情形追问雅可比行列式是否足以保证仿射平面的多项式自映射有多项式逆。形式化明确写出两个复合恒等式，为证明或反例提供精确目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Exactly two variables and two outputs are used. A nonzero constant other than one is allowed, and nonconstant or zero determinants fail the premise. Positive characteristic and three or more variables are outside this target.",
+        "correspondence": {
+          "conclusion": "One polynomial pair G over the same field must satisfy G∘F=id and F∘G=id, as polynomial identities in both coordinates.",
+          "correspondence": "bind₁ F (G i) is G_i(F₁,F₂) and bind₁ G (F i) is F_i(G₁,G₂). X i is the i-th variable, so the two quantified equalities express the two map identities.",
+          "definitions": "The two forward polynomials are F₁ and F₂ over K, indexed by Fin 2 in Lean. The two variables share that index type and DF is the matrix of their formal partial derivatives.",
+          "hypotheses": "For every characteristic-zero field K and every polynomial coordinate pair, the determinant must equal the embedded constant C c for some c in K with c ≠ 0.",
+          "reviewer": "site-review-8aarlU94lbT5AXONQ32Advzwzxc-1l03VyD6RyI1gX8",
+          "scope": "Only the planar forward implication is registered. Kraus’s following converse is separate from this open implication. The home field is generalized by an equivalence with the complex-plane formulation.",
+          "source_statement": "Kraus, Über Functionaldeterminanten (1884), pp. 824–825, beginning “Das Schlussresultat ist also folgendes”, asserts that two polynomials with nonzero constant functional determinant can be inverted polynomially. Rodríguez Díaz quotes and translates the passage at pp. 363–364."
+        },
+        "dependencies": "The Lean statement uses Mathlib’s multivariate polynomial substitution, formal differentiation, constants and matrix determinant. The historical correspondence uses the translation at pp. 363–364, and the change of field uses the finite coefficient subfield and descent of isomorphisms.",
+        "domains": "For a field K of characteristic zero and an admissible F, take the subfield k generated over Q by the finitely many coefficients of F and the scalar c. The inclusion k→K is injective on coefficients, so the determinant identity already holds over k. Embed k in C by sending a finite transcendence basis to algebraically independent complex numbers and extending over the finite algebraic extension. The complex conjecture applied in dimension two makes F_C an isomorphism. The affine field extension Spec C→Spec k is faithfully flat and quasi-compact, so descent of isomorphisms (Stacks Project, Lemma 35.23.19, Tag 02L4) makes F_k an isomorphism. Its inverse induces both polynomial identities over K by extending coefficients along k→K. The reverse implication specializes to C. Thus no embedding of the entire field K, nor an assumed inverse-degree bound, is required.",
+        "evidence": {
+          "audit_sha256": "568ca00001e20a6129392f1e1c7d9ca8e95fdc7dea3bbeca78d60f7465553920",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c7e0a83f108a37bdc8cfc6496ca892bb445f5a7a785cd961b828fbb7dd08f23"
+        },
+        "nonvacuity": "The rational field admits the identity and the nonlinear shear (x₁+x₂²,x₂), both with determinant one. For the shear the inverse (x₁−x₂²,x₂) satisfies both identities.",
+        "preparer": "site-publication-916ea242cb0ebdcdd93d3bdb7b74e10c61adcf80",
+        "reviewer": "site-review-8aarlU94lbT5AXONQ32Advzwzxc-1l03VyD6RyI1gX8",
+        "source_sha256": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498",
+        "target_digest": "271b6371f0adc7f9219f767c2b2086b0b645eba596efc8f4551be95afc6822fd"
+      },
+      "source": {
+        "authors": [
+          "Ludwig Kraus"
+        ],
+        "locator": "Kraus, Über Functionaldeterminanten (1884), pp. 824–825, the conclusion beginning “Das Schlussresultat ist also folgendes”. See Rodríguez Díaz (2026), Section 1, pp. 363–364, and Section 2.1, p. 368.",
+        "path": "README.md",
+        "prior_credit": "Ludwig Kraus stated the plane claim in 1884. Lázaro Orlando Rodríguez Díaz identified the gap in Kraus’s argument and documented the earlier attribution in 2026. Ott-Heinrich Keller’s December 1939 paper framed a later determinant-one question for integer coefficients and highlighted the planar case.",
+        "revision": "916ea242cb0ebdcdd93d3bdb7b74e10c61adcf80",
+        "sha256": "43b6f73d371be2b25ce30eeae1184074a2f988f352d14fa1454c404c70dc7498"
+      },
+      "state": "ready",
+      "target_digest": "271b6371f0adc7f9219f767c2b2086b0b645eba596efc8f4551be95afc6822fd"
     }
   }
 }
